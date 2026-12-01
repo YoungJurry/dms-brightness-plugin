@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -129,7 +130,7 @@ PluginComponent {
         Item {
             implicitWidth: Theme.iconSize
             implicitHeight: Theme.iconSize
-            DankIcon {
+            DIcon {
                 property int avgLevel: monitorsModel.count > 0 ? monitorsModel.get(0).level : 50
                 name: avgLevel > 66 ? "brightness_high" : avgLevel > 33 ? "brightness_medium" : "brightness_low"
                 size: Theme.iconSize * 0.85
@@ -143,7 +144,7 @@ PluginComponent {
             implicitWidth: Theme.iconSize
             implicitHeight: Theme.iconSize
 
-            DankIcon {
+            DIcon {
                 property int avgLevel: monitorsModel.count > 0 ? monitorsModel.get(0).level : 50
                 name: avgLevel > 66 ? "brightness_high" : avgLevel > 33 ? "brightness_medium" : "brightness_low"
                 size: Theme.iconSize * 0.85
@@ -252,9 +253,9 @@ PluginComponent {
                                 width: parent.width
                                 spacing: Theme.spacingM
 
-                                DankIcon { name: "brightness_low"; size: 18; anchors.verticalCenter: parent.verticalCenter }
+                                DIcon { name: "brightness_low"; size: 18; anchors.verticalCenter: parent.verticalCenter }
 
-                                DankSlider {
+                                DSlider {
                                     id: slider
                                     width: parent.width - 18 - 18 - 36 - Theme.spacingM * 3
                                     minimum: 0
@@ -270,7 +271,7 @@ PluginComponent {
                                     }
                                 }
 
-                                DankIcon { name: "brightness_high"; size: 18; anchors.verticalCenter: parent.verticalCenter }
+                                DIcon { name: "brightness_high"; size: 18; anchors.verticalCenter: parent.verticalCenter }
                                 StyledText { text: monitorDelegate.level + "%"; font.pixelSize: Theme.fontSizeSmall; width: 36; anchors.verticalCenter: parent.verticalCenter }
                             }
 
@@ -280,7 +281,7 @@ PluginComponent {
 
                                 Repeater {
                                     model: [0, 25, 50, 75, 100]
-                                    DankButton {
+                                    DButton {
                                         text: modelData + "%"
                                         width: (parent.width - Theme.spacingS * 4) / 5
                                         onClicked: {
@@ -345,7 +346,7 @@ PluginComponent {
                         }
                     }
 
-                    DankButton {
+                    DButton {
                         visible: !root.loading
                         text: "Refresh"
                         width: parent.width
