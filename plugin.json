@@ -3,6 +3,7 @@
   "name": "DDC Brightness",
   "description": "Control internal and external monitor brightness via brightnessctl and ddcutil",
   "version": "1.0.0",
+  "requires_dms": ">=2.0.0",
   "author": "youngshine",
   "icon": "brightness_high",
   "type": "widget",
